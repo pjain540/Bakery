@@ -17,6 +17,7 @@ import {
 import { PRODUCTS } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/ProductCard";
+import { Cake360Viewer } from "@/components/Cake360Viewer";
 import { DietaryTag } from "@/types";
 
 export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,6 +38,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
   const [dietary, setDietary] = useState<DietaryTag>(product.dietary[0] || "Eggless");
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
+  const [view360, setView360] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
   const dragStartX = useRef(0);
 
@@ -86,44 +88,57 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Gallery with 360 Drag Preview */}
+          {/* Gallery with 360° Turntable View */}
           <div className="lg:col-span-6 space-y-4">
-            <div
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerLeave={handlePointerUp}
-              className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[#F9EFE2] border border-[#D6B477]/30 cursor-grab active:cursor-grabbing select-none"
-            >
-              <img
-                src={product.images[imgIdx] || product.images[0]}
-                alt={product.name}
-                draggable={false}
-                className="w-full h-full object-cover transition-all duration-300"
-              />
-              {product.badge && (
-                <span className="absolute top-4 left-4 px-3 py-1 bg-[#581C2B] text-[#FFF8EF] text-[10px] uppercase tracking-[0.2em]">
-                  {product.badge}
-                </span>
-              )}
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#B87945] font-semibold">
+                {view360 ? "Interactive 360° Cake View" : "Editorial Gallery"}
+              </span>
               <button
                 type="button"
-                onClick={() => setImgIdx((prev) => (prev + 1) % product.images.length)}
-                className="absolute bottom-4 right-4 px-3.5 py-2 bg-[#38231E]/85 text-[#FFF8EF] text-[11px] uppercase tracking-wider flex items-center gap-2 backdrop-blur-sm"
+                onClick={() => setView360((v) => !v)}
+                className="px-3.5 py-1.5 rounded-full border border-[#D6B477] bg-[#F9EFE2] hover:bg-[#581C2B] hover:text-[#FFF8EF] text-[11px] uppercase tracking-wider font-medium flex items-center gap-1.5 transition-colors"
               >
-                <RotateCw className="w-3.5 h-3.5 text-[#D6B477]" />
-                Drag or Click 360° View ({imgIdx + 1}/{product.images.length})
+                <RotateCw className="w-3.5 h-3.5" />
+                {view360 ? "Switch to Standard Gallery" : "Open 360° View"}
               </button>
             </div>
+
+            {view360 ? (
+              <Cake360Viewer images={product.images} alt={product.name} />
+            ) : (
+              <div
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerLeave={handlePointerUp}
+                className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#F9EFE2] border border-[#D6B477]/30 cursor-grab active:cursor-grabbing select-none"
+              >
+                <img
+                  src={product.images[imgIdx] || product.images[0]}
+                  alt={product.name}
+                  draggable={false}
+                  className="w-full h-full object-cover transition-all duration-300"
+                />
+                {product.badge && (
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#581C2B] text-[#FFF8EF] text-[10px] uppercase tracking-[0.2em]">
+                    {product.badge}
+                  </span>
+                )}
+              </div>
+            )}
 
             <div className="grid grid-cols-4 gap-3">
               {product.images.map((src, i) => (
                 <button
                   key={i}
                   type="button"
-                  onClick={() => setImgIdx(i)}
-                  className={`aspect-square overflow-hidden border-2 transition-all ${
-                    imgIdx === i ? "border-[#581C2B]" : "border-transparent opacity-65 hover:opacity-100"
+                  onClick={() => {
+                    setView360(false);
+                    setImgIdx(i);
+                  }}
+                  className={`aspect-square overflow-hidden rounded-xl border-2 transition-all ${
+                    !view360 && imgIdx === i ? "border-[#581C2B]" : "border-transparent opacity-65 hover:opacity-100"
                   }`}
                 >
                   <img src={src} alt="" className="w-full h-full object-cover" />

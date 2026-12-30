@@ -24,8 +24,8 @@
   --color-caramel: var(--caramel);
   --color-blush: var(--blush);
   --color-blush-soft: var(--blush-soft);
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -39,17 +39,41 @@ body {
   overflow-x: hidden;
 }
 
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+select:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
 /* Luxury Indian-inspired subtle lattice pattern for Fusion sections */
 .indian-jaali-bg {
   background-color: #38231E;
   background-image:
-    radial-gradient(circle at 25px 25px, rgba(214, 180, 119, 0.12) 1.5px, transparent 0),
-    radial-gradient(circle at 0px 0px, rgba(214, 180, 119, 0.08) 1px, transparent 0);
+    radial-gradient(circle at 25px 25px, rgba(214, 180, 119, 0.14) 1.5px, transparent 0),
+    radial-gradient(circle at 0px 0px, rgba(235, 203, 198, 0.08) 1px, transparent 0);
   background-size: 50px 50px;
 }
 
+/* Soft patisserie polka-dot / sugar-dust texture */
+.sugar-dust-bg {
+  background-color: #FFF8EF;
+  background-image: radial-gradient(rgba(184, 121, 69, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Delicate scalloped patisserie awning divider */
+.scallop-top {
+  background-image: radial-gradient(circle at 12px 0, transparent 12px, #F9EFE2 12.5px);
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+}
+
 .gold-hairline {
-  background: linear-gradient(90deg, transparent, rgba(214, 180, 119, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(214, 180, 119, 0.7), transparent);
 }
 
 /* Subtle custom scrollbar */

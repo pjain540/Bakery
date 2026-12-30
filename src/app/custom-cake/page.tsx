@@ -1,12 +1,30 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Heart, ShoppingBag, Upload } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  Pause,
+  Play,
+  RotateCw,
+  ShoppingBag,
+  Sparkles,
+  Upload,
+} from "lucide-react";
 import { CustomCakeConfig } from "@/types";
 import { useStore } from "@/context/StoreContext";
 import { PageBanner } from "@/components/PageBanner";
 
-const SHAPES: CustomCakeConfig["shape"][] = ["Round", "Square", "Heart", "Tiered"];
+const SHAPES: { name: CustomCakeConfig["shape"]; note: string }[] = [
+  { name: "Round", note: "Classic Parisian silhouette" },
+  { name: "Square", note: "Modern architectural edge" },
+  { name: "Heart", note: "Romantic sculpted contour (+₹150)" },
+  { name: "Tiered", note: "Grand 2-tier celebration (+₹450)" },
+];
+
 const SIZES: { label: CustomCakeConfig["size"]; mult: number; serves: string }[] = [
   { label: "0.5 kg", mult: 1, serves: "4–6 guests" },
   { label: "1 kg", mult: 1.85, serves: "8–12 guests" },
@@ -14,33 +32,48 @@ const SIZES: { label: CustomCakeConfig["size"]; mult: number; serves: string }[]
   { label: "2 kg", mult: 3.4, serves: "20–24 guests" },
   { label: "3 kg", mult: 4.9, serves: "32–36 guests" },
 ];
-const FLAVOURS: { name: CustomCakeConfig["flavour"]; base: number }[] = [
-  { name: "Chocolate", base: 2200 },
-  { name: "Vanilla", base: 1950 },
-  { name: "Red Velvet", base: 2150 },
-  { name: "Butterscotch", base: 2050 },
-  { name: "Black Forest", base: 2100 },
-  { name: "Rasmalai", base: 2450 },
-  { name: "Gulab Jamun", base: 2550 },
-  { name: "Biscoff", base: 2400 },
-  { name: "Pineapple", base: 1900 },
+
+const FLAVOURS: { name: CustomCakeConfig["flavour"]; base: number; swatch: string }[] = [
+  { name: "Chocolate", base: 750, swatch: "#38231E" },
+  { name: "Vanilla", base: 650, swatch: "#FFF8EF" },
+  { name: "Red Velvet", base: 780, swatch: "#7D1F30" },
+  { name: "Butterscotch", base: 720, swatch: "#C88446" },
+  { name: "Black Forest", base: 740, swatch: "#4B2620" },
+  { name: "Rasmalai", base: 890, swatch: "#F5DEB3" },
+  { name: "Gulab Jamun", base: 920, swatch: "#B87945" },
+  { name: "Biscoff", base: 880, swatch: "#C47D44" },
+  { name: "Pineapple", base: 680, swatch: "#F6D57A" },
 ];
-const FROSTINGS = ["Belgian Dark Ganache", "Swiss Meringue Buttercream", "Whipped Mascarpone", "Saffron Cardamom Cream"];
-const FILLINGS = ["Hazelnut Praline Crunch", "Raspberry Rose Confit", "Salted Caramel", "Roasted Pistachio Cream", "Fresh Mango Compote"];
+
+const FROSTINGS = [
+  "Belgian Dark Ganache",
+  "Swiss Meringue Buttercream",
+  "Whipped Mascarpone",
+  "Saffron Cardamom Cream",
+];
+const FILLINGS = [
+  "Hazelnut Praline Crunch",
+  "Raspberry Rose Confit",
+  "Salted Caramel",
+  "Roasted Pistachio Cream",
+  "Fresh Mango Compote",
+];
+
 const COLOR_THEMES = [
-  { name: "Warm Ivory & Gold", hex: "#FFF8EF", accent: "#D6B477" },
-  { name: "Deep Burgundy Velvet", hex: "#581C2B", accent: "#D6B477" },
-  { name: "Rose Blush", hex: "#EBCBC6", accent: "#B87945" },
-  { name: "Dark Chocolate Noir", hex: "#38231E", accent: "#D6B477" },
-  { name: "Caramel Champagne", hex: "#D6B477", accent: "#38231E" },
+  { name: "Warm Ivory & Gold", hex: "#FFF8EF", shade: "#EADCC8", accent: "#D6B477" },
+  { name: "Deep Burgundy Velvet", hex: "#581C2B", shade: "#3B101B", accent: "#D6B477" },
+  { name: "Rose Blush", hex: "#EBCBC6", shade: "#D6ABA5", accent: "#B87945" },
+  { name: "Dark Chocolate Noir", hex: "#38231E", shade: "#241410", accent: "#D6B477" },
+  { name: "Caramel Champagne", hex: "#D6B477", shade: "#B89352", accent: "#38231E" },
 ];
+
 const TOPPINGS = [
-  "24k Edible Gold Leaf",
-  "French Macarons",
-  "Dried Damask Rose Petals",
-  "Crushed Iranian Pistachios",
-  "Belgian Chocolate Shards",
-  "Fresh Berries",
+  { name: "24k Edible Gold Leaf", color: "#D6B477" },
+  { name: "French Macarons", color: "#EBCBC6" },
+  { name: "Dried Damask Rose Petals", color: "#9E2A43" },
+  { name: "Crushed Iranian Pistachios", color: "#8FAF78" },
+  { name: "Belgian Chocolate Shards", color: "#38231E" },
+  { name: "Fresh Berries", color: "#7B1E32" },
 ];
 
 const STEPS = [
@@ -58,23 +91,33 @@ export default function CustomCakePage() {
   const { addToCart, setIsCartOpen, saveCustomDesign } = useStore();
   const [step, setStep] = useState(0);
 
-  const [shape, setShape] = useState<CustomCakeConfig["shape"]>("Round");
+  const [shape, setShape] = useState<CustomCakeConfig["shape"]>("Tiered");
   const [size, setSize] = useState<CustomCakeConfig["size"]>("1 kg");
   const [flavour, setFlavour] = useState<CustomCakeConfig["flavour"]>("Chocolate");
   const [frosting, setFrosting] = useState(FROSTINGS[0]);
   const [filling, setFilling] = useState(FILLINGS[0]);
-  const [colorTheme, setColorTheme] = useState(COLOR_THEMES[0]);
+  const [colorTheme, setColorTheme] = useState(COLOR_THEMES[2]);
   const [toppings, setToppings] = useState<string[]>(["24k Edible Gold Leaf", "French Macarons"]);
   const [customText, setCustomText] = useState("Happy Celebration");
   const [dietary, setDietary] = useState<"Eggless" | "Regular">("Eggless");
   const [refName, setRefName] = useState<string>("");
   const [refPreview, setRefPreview] = useState<string>("");
+  const [previewAngle, setPreviewAngle] = useState<number>(0);
+  const [autoSpin, setAutoSpin] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!autoSpin) return;
+    const id = setInterval(() => {
+      setPreviewAngle((prev) => (prev >= 180 ? -180 : prev + 3));
+    }, 45);
+    return () => clearInterval(id);
+  }, [autoSpin]);
 
   const estimatedPrice = useMemo(() => {
-    const fl = FLAVOURS.find((f) => f.name === flavour)?.base || 2200;
+    const fl = FLAVOURS.find((f) => f.name === flavour)?.base || 750;
     const sz = SIZES.find((s) => s.label === size)?.mult || 1.85;
-    const shapeAdd = shape === "Tiered" ? 1200 : shape === "Heart" ? 350 : 0;
-    const toppingsAdd = toppings.length * 180;
+    const shapeAdd = shape === "Tiered" ? 450 : shape === "Heart" ? 150 : 0;
+    const toppingsAdd = toppings.length * 80;
     return Math.round((fl * sz + shapeAdd + toppingsAdd) / 10) * 10;
   }, [flavour, size, shape, toppings]);
 
@@ -107,380 +150,524 @@ export default function CustomCakePage() {
     estimatedPrice,
   });
 
+  const activeFlavourSwatch = FLAVOURS.find((f) => f.name === flavour)?.swatch || "#38231E";
+
   return (
     <div className="bg-[#FFF8EF]">
       <PageBanner
         title="Build Your Dream Cake"
-        subtitle="8-step bespoke patisserie studio with live preview & instant pricing."
+        subtitle="8-step bespoke patisserie studio with live 360° preview & instant pricing."
         image="/images/cake-wedding-tiered.jpg"
         eyebrow="Bespoke Cake Atelier"
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
-      {/* Stepper */}
-      <div className="flex overflow-x-auto gap-2 pb-4 mb-8">
-        {STEPS.map((label, idx) => (
-          <button
-            key={label}
-            type="button"
-            onClick={() => setStep(idx)}
-            className={`px-3.5 py-2 text-xs whitespace-nowrap border transition-colors ${
-              step === idx
-                ? "bg-[#581C2B] text-[#FFF8EF] border-[#581C2B]"
-                : idx < step
-                ? "bg-[#F9EFE2] text-[#581C2B] border-[#D6B477]"
-                : "bg-white text-[#38231E]/60 border-[#D6B477]/30"
-            }`}
-          >
-            {idx + 1}. {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left: Live Visual Cake Preview */}
-        <div className="lg:col-span-5">
-          <div className="bg-[#F9EFE2] border border-[#D6B477]/40 p-8 sticky top-28">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#B87945] font-semibold text-center mb-6">
-              Live Atelier Preview
-            </p>
-
-            {/* Layered Dynamic Cake Illustration */}
-            <div className="relative h-64 flex flex-col items-center justify-center">
-              {/* Top Tier if Tiered */}
-              {shape === "Tiered" && (
-                <div
-                  className="w-28 h-14 rounded-t-lg border-2 shadow-md flex items-center justify-center relative -mb-1 z-10 transition-all duration-500"
-                  style={{ backgroundColor: colorTheme.hex, borderColor: colorTheme.accent }}
-                >
-                  <div className="absolute -top-2 flex gap-1">
-                    {toppings.slice(0, 3).map((t) => (
-                      <span
-                        key={t}
-                        className="w-3 h-3 rounded-full border border-[#38231E]/20"
-                        style={{ backgroundColor: colorTheme.accent }}
-                        title={t}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Main Cake Body */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Full-Width Connected Progress Stepper */}
+        <div className="mb-10 bg-white border border-[#D6B477]/40 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div className="relative">
+            {/* Background & Active Progress Track */}
+            <div className="hidden sm:block absolute top-4 left-[6%] right-[6%] h-1 bg-[#EBCBC6]/70 rounded-full">
               <div
-                className={`w-48 h-28 border-2 shadow-xl flex flex-col items-center justify-center relative transition-all duration-500 ${
-                  shape === "Round" || shape === "Tiered"
-                    ? "rounded-t-2xl rounded-b-md"
-                    : shape === "Square"
-                    ? "rounded-none"
-                    : "rounded-t-[40px] rounded-b-[40px]"
-                }`}
-                style={{ backgroundColor: colorTheme.hex, borderColor: colorTheme.accent }}
-              >
-                {/* Filling ribbon */}
-                <div
-                  className="w-full h-2 opacity-60 my-1"
-                  style={{ backgroundColor: colorTheme.accent }}
-                />
-                {customText && (
-                  <p
-                    className="font-serif italic text-xs px-3 text-center truncate max-w-full"
-                    style={{
-                      color: colorTheme.hex === "#581C2B" || colorTheme.hex === "#38231E" ? "#FFF8EF" : "#581C2B",
-                    }}
-                  >
-                    {customText}
-                  </p>
-                )}
-              </div>
-
-              {/* Pedestal */}
-              <div className="w-60 h-3 bg-[#D6B477] rounded-full mt-1 shadow" />
-              <div className="w-16 h-6 bg-[#B87945]/80 rounded-b-lg" />
+                className="h-full bg-[#581C2B] rounded-full transition-all duration-300"
+                style={{ width: `${(step / (STEPS.length - 1)) * 100}%` }}
+              />
             </div>
 
-            {/* Live Summary */}
-            <div className="mt-6 pt-5 border-t border-[#D6B477]/30 space-y-2 text-xs">
-              <div className="flex justify-between"><span className="text-[#38231E]/70">Shape &amp; Size:</span><strong>{shape} • {size}</strong></div>
-              <div className="flex justify-between"><span className="text-[#38231E]/70">Sponge:</span><strong>{flavour} ({dietary})</strong></div>
-              <div className="flex justify-between"><span className="text-[#38231E]/70">Frosting:</span><strong>{frosting}</strong></div>
-              <div className="flex justify-between"><span className="text-[#38231E]/70">Filling:</span><strong>{filling}</strong></div>
-              <div className="flex justify-between"><span className="text-[#38231E]/70">Toppings:</span><strong>{toppings.length} selected</strong></div>
-              <div className="flex justify-between pt-3 border-t border-[#D6B477]/30 text-base font-serif font-semibold">
-                <span>Estimated Total</span>
-                <span className="text-[#581C2B] text-xl">₹{estimatedPrice.toLocaleString("en-IN")}</span>
-              </div>
+            <div className="grid grid-cols-4 sm:grid-cols-8 gap-3 relative z-10">
+              {STEPS.map((label, idx) => {
+                const active = step === idx;
+                const done = idx < step;
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setStep(idx)}
+                    className="flex flex-col items-center text-center group"
+                  >
+                    <span
+                      className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold border-2 transition-all ${
+                        active
+                          ? "bg-[#581C2B] text-[#FFF8EF] border-[#581C2B] ring-4 ring-[#D6B477]/35"
+                          : done
+                          ? "bg-[#D6B477] text-[#38231E] border-[#D6B477]"
+                          : "bg-[#FFF8EF] text-[#38231E]/60 border-[#D6B477]/50 group-hover:border-[#581C2B]"
+                      }`}
+                    >
+                      {done ? <Check className="w-3.5 h-3.5" /> : idx + 1}
+                    </span>
+                    <span
+                      className={`mt-2 text-[11px] leading-tight ${
+                        active
+                          ? "font-semibold text-[#581C2B]"
+                          : done
+                          ? "font-medium text-[#38231E]"
+                          : "text-[#38231E]/55"
+                      }`}
+                    >
+                      {label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Right: Step Controls */}
-        <div className="lg:col-span-7 bg-white border border-[#D6B477]/30 p-6 sm:p-8 flex flex-col justify-between min-h-[420px]">
-          <div>
-            {step === 0 && (
-              <div>
-                <h2 className="font-serif text-2xl font-semibold mb-4">Step 1: Select Cake Silhouette</h2>
-                <div className="grid grid-cols-2 gap-4">
-                  {SHAPES.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => setShape(s)}
-                      className={`p-5 border text-left transition-all ${
-                        shape === s ? "border-[#581C2B] bg-[#581C2B]/5" : "border-[#D6B477]/40 hover:border-[#581C2B]"
-                      }`}
-                    >
-                      <p className="font-serif text-xl font-semibold">{s}</p>
-                      <p className="text-xs text-[#38231E]/65 mt-1">
-                        {s === "Tiered" ? "Grand multi-tier celebration (+₹1,200)" : "Hand-finished artisanal silhouette"}
-                      </p>
-                    </button>
-                  ))}
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Left: Interactive 360° Live Cake Studio Preview */}
+          <div className="lg:col-span-5 flex flex-col">
+            <div className="bg-gradient-to-b from-[#F9EFE2] to-white border border-[#D6B477]/50 rounded-3xl p-6 sm:p-7 shadow-sm flex-1 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-4">
+                <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">
+                  <Sparkles className="w-3.5 h-3.5" /> Live Atelier Preview
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#581C2B] text-[#FFF8EF] text-[10px] uppercase tracking-wider">
+                  {dietary}
+                </span>
               </div>
-            )}
 
-            {step === 1 && (
-              <div>
-                <h2 className="font-serif text-2xl font-semibold mb-4">Step 2: Select Weight &amp; Servings</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {SIZES.map((s) => (
-                    <button
-                      key={s.label}
-                      type="button"
-                      onClick={() => setSize(s.label)}
-                      className={`p-4 border flex items-center justify-between ${
-                        size === s.label ? "border-[#581C2B] bg-[#581C2B] text-[#FFF8EF]" : "border-[#D6B477]/40"
-                      }`}
-                    >
-                      <span className="font-serif text-lg font-semibold">{s.label}</span>
-                      <span className="text-xs opacity-80">{s.serves}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+              {/* 3D Turntable Cake Stage */}
+              <div
+                className="relative h-64 rounded-2xl bg-[#38231E] border border-[#D6B477]/40 flex flex-col items-center justify-center overflow-hidden"
+                style={{ perspective: "900px" }}
+              >
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(214,180,119,0.22),transparent_70%)]" />
 
-            {step === 2 && (
-              <div>
-                <h2 className="font-serif text-2xl font-semibold mb-4">Step 3: Choose Sponge Flavour</h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {FLAVOURS.map((f) => (
-                    <button
-                      key={f.name}
-                      type="button"
-                      onClick={() => setFlavour(f.name)}
-                      className={`p-3.5 border text-left ${
-                        flavour === f.name ? "border-[#581C2B] bg-[#581C2B] text-[#FFF8EF]" : "border-[#D6B477]/40"
-                      }`}
-                    >
-                      <p className="font-medium text-sm">{f.name}</p>
-                      <p className="text-[11px] opacity-75">From ₹{f.base.toLocaleString("en-IN")}</p>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div className="space-y-6">
-                <div>
-                  <h2 className="font-serif text-2xl font-semibold mb-3">Step 4: Frosting &amp; Filling</h2>
-                  <p className="text-xs uppercase tracking-wider text-[#B87945] mb-2">Exterior Frosting</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {FROSTINGS.map((fr) => (
-                      <button
-                        key={fr}
-                        type="button"
-                        onClick={() => setFrosting(fr)}
-                        className={`p-3 border text-xs text-left ${
-                          frosting === fr ? "border-[#581C2B] bg-[#581C2B] text-[#FFF8EF]" : "border-[#D6B477]/40"
-                        }`}
-                      >
-                        {fr}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-[#B87945] mb-2">Interior Layer Filling</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {FILLINGS.map((fi) => (
-                      <button
-                        key={fi}
-                        type="button"
-                        onClick={() => setFilling(fi)}
-                        className={`p-3 border text-xs text-left ${
-                          filling === fi ? "border-[#38231E] bg-[#38231E] text-[#FFF8EF]" : "border-[#D6B477]/40"
-                        }`}
-                      >
-                        {fi}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {step === 4 && (
-              <div className="space-y-6">
-                <div>
-                  <h2 className="font-serif text-2xl font-semibold mb-3">Step 5: Palette &amp; Toppings</h2>
-                  <p className="text-xs uppercase tracking-wider text-[#B87945] mb-2">Icing Colour Theme</p>
-                  <div className="flex flex-wrap gap-3">
-                    {COLOR_THEMES.map((c) => (
-                      <button
-                        key={c.name}
-                        type="button"
-                        onClick={() => setColorTheme(c)}
-                        className={`px-3 py-2 border flex items-center gap-2 text-xs ${
-                          colorTheme.name === c.name ? "border-[#581C2B] ring-1 ring-[#581C2B]" : "border-[#D6B477]/40"
-                        }`}
-                      >
-                        <span className="w-4 h-4 rounded-full border border-[#38231E]/30" style={{ backgroundColor: c.hex }} />
-                        {c.name}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-[#B87945] mb-2">Artisanal Toppings (+₹180 each)</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {TOPPINGS.map((t) => {
-                      const active = toppings.includes(t);
+                <motion.div
+                  animate={{ scale: size === "0.5 kg" ? 0.88 : size === "3 kg" ? 1.1 : 1 }}
+                  transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                  className="relative z-10 flex flex-col items-center justify-center transition-transform duration-150"
+                  style={{ transform: `rotateY(${previewAngle}deg)` }}
+                >
+                  {/* Toppings Garnish Crown */}
+                  <div className="flex items-center justify-center gap-1.5 -mb-1.5 z-20">
+                    {toppings.slice(0, 4).map((t) => {
+                      const info = TOPPINGS.find((x) => x.name === t);
                       return (
-                        <button
+                        <span
                           key={t}
-                          type="button"
-                          onClick={() => toggleTopping(t)}
-                          className={`p-3 border text-xs flex items-center justify-between ${
-                            active ? "border-[#581C2B] bg-[#581C2B]/10 font-medium" : "border-[#D6B477]/40"
-                          }`}
-                        >
-                          <span>{t}</span>
-                          {active && <Check className="w-4 h-4 text-[#581C2B]" />}
-                        </button>
+                          title={t}
+                          className="w-4 h-4 rounded-full border border-white/70 shadow-sm"
+                          style={{ backgroundColor: info?.color || "#D6B477" }}
+                        />
                       );
                     })}
                   </div>
-                </div>
-              </div>
-            )}
 
-            {step === 5 && (
-              <div>
-                <h2 className="font-serif text-2xl font-semibold mb-3">Step 6: Custom Cake Inscription</h2>
-                <p className="text-xs text-[#38231E]/70 mb-4">
-                  Hand-piped on a Belgian chocolate plaque or directly onto the buttercream.
-                </p>
-                <input
-                  type="text"
-                  maxLength={45}
-                  value={customText}
-                  onChange={(e) => setCustomText(e.target.value)}
-                  placeholder="Enter message (e.g., Happy 25th Anniversary)"
-                  className="w-full border border-[#D6B477]/50 px-4 py-3 text-sm focus:outline-none focus:border-[#581C2B]"
-                />
-              </div>
-            )}
-
-            {step === 6 && (
-              <div>
-                <h2 className="font-serif text-2xl font-semibold mb-3">Step 7: Upload Inspiration Reference</h2>
-                <p className="text-xs text-[#38231E]/70 mb-4">
-                  Optional: Upload a sketch, moodboard, or invitation motif for our pastry chefs.
-                </p>
-                <label className="flex flex-col items-center justify-center border-2 border-dashed border-[#D6B477] p-8 cursor-pointer hover:bg-[#F9EFE2]/50 transition-colors">
-                  <Upload className="w-8 h-8 text-[#B87945] mb-2" />
-                  <span className="text-xs font-medium">{refName || "Click to upload reference image (JPG, PNG)"}</span>
-                  <input type="file" accept="image/*" onChange={handleFile} className="hidden" />
-                </label>
-                {refPreview && (
-                  <img src={refPreview} alt="Reference preview" className="mt-4 h-36 object-cover rounded-sm border" />
-                )}
-              </div>
-            )}
-
-            {step === 7 && (
-              <div className="space-y-5">
-                <h2 className="font-serif text-2xl font-semibold">Step 8: Dietary &amp; Finalize</h2>
-                <div className="flex gap-3">
-                  {(["Eggless", "Regular"] as const).map((d) => (
-                    <button
-                      key={d}
-                      type="button"
-                      onClick={() => setDietary(d)}
-                      className={`px-6 py-3 border text-xs uppercase tracking-wider font-medium ${
-                        dietary === d ? "bg-[#581C2B] text-[#FFF8EF] border-[#581C2B]" : "border-[#D6B477]/40"
-                      }`}
+                  {/* Top Tier if Tiered */}
+                  {shape === "Tiered" && (
+                    <div
+                      className="w-28 h-14 rounded-t-2xl border-2 relative -mb-1 z-10 shadow-md overflow-hidden"
+                      style={{
+                        background: `linear-gradient(135deg, ${colorTheme.hex}, ${colorTheme.shade})`,
+                        borderColor: colorTheme.accent,
+                      }}
                     >
-                      {d}
-                    </button>
-                  ))}
-                </div>
+                      <div
+                        className="w-full h-2.5 opacity-80"
+                        style={{ backgroundColor: activeFlavourSwatch }}
+                      />
+                    </div>
+                  )}
 
-                <div className="p-4 bg-[#F9EFE2] border border-[#D6B477]/30 text-xs space-y-1.5">
-                  <p className="font-semibold text-[#581C2B] uppercase tracking-wider">Ready to Bake</p>
-                  <p>Your bespoke {size} {shape} {flavour} cake will be handcrafted fresh with {frosting} and {filling}.</p>
-                </div>
-
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => saveCustomDesign(buildConfig())}
-                    className="px-6 py-3.5 border border-[#38231E] text-[#38231E] text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-[#F9EFE2]"
-                  >
-                    <Heart className="w-4 h-4" /> Save Design
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const cfg = buildConfig();
-                      addToCart({
-                        productId: `custom-${Date.now()}`,
-                        name: cfg.name || "Bespoke Custom Cake",
-                        image: "/images/cake-wedding-tiered.jpg",
-                        variantLabel: `${cfg.shape} • ${cfg.size}`,
-                        price: cfg.estimatedPrice,
-                        quantity: 1,
-                        dietary: cfg.dietary,
-                        customNote: cfg.customText,
-                        isCustomCake: true,
-                        customSpecs: cfg,
-                      });
-                      setIsCartOpen(true);
+                  {/* Main Cake Body */}
+                  <div
+                    className={`w-48 h-28 border-2 shadow-2xl flex flex-col items-center justify-center relative overflow-hidden ${
+                      shape === "Round" || shape === "Tiered"
+                        ? "rounded-t-3xl rounded-b-lg"
+                        : shape === "Square"
+                        ? "rounded-md"
+                        : "rounded-t-[48px] rounded-b-[48px]"
+                    }`}
+                    style={{
+                      background: `linear-gradient(135deg, ${colorTheme.hex}, ${colorTheme.shade})`,
+                      borderColor: colorTheme.accent,
                     }}
-                    className="flex-1 py-3.5 bg-[#581C2B] hover:bg-[#38231E] text-[#FFF8EF] text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2"
                   >
-                    <ShoppingBag className="w-4 h-4" /> Add Custom Cake to Bag — ₹{estimatedPrice.toLocaleString("en-IN")}
-                  </button>
+                    {/* Sponge / Filling Band */}
+                    <div
+                      className="w-full h-2.5 opacity-85 mb-2"
+                      style={{ backgroundColor: activeFlavourSwatch }}
+                    />
+                    {customText && (
+                      <div className="px-3 py-1 rounded-full bg-[#38231E]/80 border border-[#D6B477]/70 max-w-[85%]">
+                        <p className="font-serif italic text-[11px] text-[#D6B477] truncate text-center">
+                          {customText}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Champagne Gold Cake Stand */}
+                  <div className="w-56 h-3 bg-gradient-to-r from-[#B87945] via-[#D6B477] to-[#B87945] rounded-full mt-1 shadow-lg" />
+                  <div className="w-16 h-5 bg-gradient-to-b from-[#D6B477] to-[#B87945] rounded-b-xl" />
+                </motion.div>
+              </div>
+
+              {/* 360° Turntable Slider + Auto-Spin */}
+              <div className="mt-3 flex items-center gap-2.5 bg-white px-3.5 py-2 rounded-full border border-[#D6B477]/45">
+                <button
+                  type="button"
+                  onClick={() => setAutoSpin((s) => !s)}
+                  className="text-[#581C2B] hover:text-[#B87945] flex items-center gap-1 text-[10px] uppercase tracking-wider font-semibold shrink-0"
+                >
+                  {autoSpin ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  {autoSpin ? "Pause" : "Spin"}
+                </button>
+                <input
+                  type="range"
+                  min={-180}
+                  max={180}
+                  value={previewAngle}
+                  onChange={(e) => {
+                    setAutoSpin(false);
+                    setPreviewAngle(Number(e.target.value));
+                  }}
+                  aria-label="Rotate custom cake 360 degrees"
+                  className="flex-1 accent-[#581C2B] h-1.5 cursor-pointer"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAutoSpin(false);
+                    setPreviewAngle(0);
+                  }}
+                  className="text-[10px] text-[#B87945] flex items-center gap-1 shrink-0"
+                >
+                  <RotateCw className="w-3 h-3" /> Reset
+                </button>
+              </div>
+
+              {/* Live Summary */}
+              <div className="mt-5 pt-4 border-t border-[#D6B477]/30 space-y-2 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-[#38231E]/65">Shape &amp; Weight</span>
+                  <strong className="text-[#38231E]">{shape} • {size}</strong>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#38231E]/65">Sponge &amp; Frosting</span>
+                  <strong className="text-[#38231E]">{flavour} • {frosting.split(" ")[0]}</strong>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#38231E]/65">Filling &amp; Toppings</span>
+                  <strong className="text-[#38231E]">{filling.split(" ")[0]} • {toppings.length} garnishes</strong>
+                </div>
+                <div className="flex justify-between items-baseline pt-3 border-t border-[#D6B477]/30">
+                  <span className="font-serif text-base font-semibold">Estimated Total</span>
+                  <span className="font-serif text-2xl font-semibold text-[#581C2B]">
+                    ₹{estimatedPrice.toLocaleString("en-IN")}
+                  </span>
                 </div>
               </div>
-            )}
+            </div>
           </div>
 
-          {/* Nav Buttons */}
-          <div className="flex justify-between pt-8 mt-8 border-t border-[#D6B477]/20">
-            <button
-              type="button"
-              disabled={step === 0}
-              onClick={() => setStep((s) => Math.max(0, s - 1))}
-              className="px-5 py-2.5 border border-[#D6B477]/50 text-xs uppercase tracking-wider disabled:opacity-40 flex items-center gap-1.5"
-            >
-              <ChevronLeft className="w-4 h-4" /> Back
-            </button>
-            {step < STEPS.length - 1 && (
+          {/* Right: Animated Step Studio */}
+          <div className="lg:col-span-7 bg-white border border-[#D6B477]/40 rounded-3xl p-6 sm:p-8 flex flex-col justify-between h-full shadow-sm">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={step}
+                initial={{ opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10 }}
+                transition={{ duration: 0.2 }}
+              >
+                {step === 0 && (
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">Step 1 of 8</p>
+                    <h2 className="font-serif text-3xl font-light mt-1 mb-5">Select Cake Silhouette</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {SHAPES.map((s) => (
+                        <button
+                          key={s.name}
+                          type="button"
+                          onClick={() => setShape(s.name)}
+                          className={`p-5 rounded-2xl border text-left transition-all ${
+                            shape === s.name
+                              ? "border-[#581C2B] bg-[#581C2B] text-[#FFF8EF] shadow-md"
+                              : "border-[#D6B477]/40 hover:border-[#581C2B] bg-[#FFF8EF]/50"
+                          }`}
+                        >
+                          <p className="font-serif text-2xl font-semibold">{s.name}</p>
+                          <p className={`text-xs mt-1 ${shape === s.name ? "text-[#EBCBC6]" : "text-[#38231E]/65"}`}>
+                            {s.note}
+                          </p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {step === 1 && (
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">Step 2 of 8</p>
+                    <h2 className="font-serif text-3xl font-light mt-1 mb-5">Select Weight &amp; Servings</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {SIZES.map((s) => (
+                        <button
+                          key={s.label}
+                          type="button"
+                          onClick={() => setSize(s.label)}
+                          className={`p-4 rounded-2xl border flex items-center justify-between transition-all ${
+                            size === s.label
+                              ? "border-[#581C2B] bg-[#581C2B] text-[#FFF8EF] shadow-md"
+                              : "border-[#D6B477]/40 hover:border-[#581C2B]"
+                          }`}
+                        >
+                          <span className="font-serif text-xl font-semibold">{s.label}</span>
+                          <span className="text-xs opacity-80">{s.serves}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {step === 2 && (
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">Step 3 of 8</p>
+                    <h2 className="font-serif text-3xl font-light mt-1 mb-5">Choose Sponge Flavour</h2>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {FLAVOURS.map((f) => (
+                        <button
+                          key={f.name}
+                          type="button"
+                          onClick={() => setFlavour(f.name)}
+                          className={`p-3.5 rounded-2xl border text-left flex items-center gap-3 transition-all ${
+                            flavour === f.name
+                              ? "border-[#581C2B] bg-[#581C2B] text-[#FFF8EF] shadow-md"
+                              : "border-[#D6B477]/40 hover:border-[#581C2B]"
+                          }`}
+                        >
+                          <span
+                            className="w-6 h-6 rounded-full border border-[#D6B477]/70 shrink-0"
+                            style={{ backgroundColor: f.swatch }}
+                          />
+                          <div>
+                            <p className="font-medium text-sm leading-tight">{f.name}</p>
+                            <p className="text-[10px] opacity-75">₹{f.base.toLocaleString("en-IN")}</p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {step === 3 && (
+                  <div className="space-y-6">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">Step 4 of 8</p>
+                      <h2 className="font-serif text-3xl font-light mt-1 mb-4">Frosting &amp; Filling</h2>
+                      <p className="text-xs uppercase tracking-wider text-[#581C2B] font-semibold mb-2">Exterior Frosting</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {FROSTINGS.map((fr) => (
+                          <button
+                            key={fr}
+                            type="button"
+                            onClick={() => setFrosting(fr)}
+                            className={`p-3.5 rounded-xl border text-xs text-left transition-colors ${
+                              frosting === fr ? "border-[#581C2B] bg-[#581C2B] text-[#FFF8EF]" : "border-[#D6B477]/40"
+                            }`}
+                          >
+                            {fr}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-[#581C2B] font-semibold mb-2">Interior Layer Filling</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {FILLINGS.map((fi) => (
+                          <button
+                            key={fi}
+                            type="button"
+                            onClick={() => setFilling(fi)}
+                            className={`p-3.5 rounded-xl border text-xs text-left transition-colors ${
+                              filling === fi ? "border-[#38231E] bg-[#38231E] text-[#FFF8EF]" : "border-[#D6B477]/40"
+                            }`}
+                          >
+                            {fi}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {step === 4 && (
+                  <div className="space-y-6">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">Step 5 of 8</p>
+                      <h2 className="font-serif text-3xl font-light mt-1 mb-4">Palette &amp; Toppings</h2>
+                      <p className="text-xs uppercase tracking-wider text-[#581C2B] font-semibold mb-2">Icing Colour Theme</p>
+                      <div className="flex flex-wrap gap-2.5">
+                        {COLOR_THEMES.map((c) => (
+                          <button
+                            key={c.name}
+                            type="button"
+                            onClick={() => setColorTheme(c)}
+                            className={`px-3.5 py-2 rounded-full border flex items-center gap-2 text-xs transition-all ${
+                              colorTheme.name === c.name
+                                ? "border-[#581C2B] bg-[#F9EFE2] ring-1 ring-[#581C2B] font-medium"
+                                : "border-[#D6B477]/40"
+                            }`}
+                          >
+                            <span className="w-4 h-4 rounded-full border border-[#38231E]/30" style={{ backgroundColor: c.hex }} />
+                            {c.name}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-[#581C2B] font-semibold mb-2">
+                        Artisanal Toppings (+₹80 each)
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {TOPPINGS.map((t) => {
+                          const active = toppings.includes(t.name);
+                          return (
+                            <button
+                              key={t.name}
+                              type="button"
+                              onClick={() => toggleTopping(t.name)}
+                              className={`p-3 rounded-xl border text-xs flex items-center justify-between transition-all ${
+                                active ? "border-[#581C2B] bg-[#581C2B]/10 font-medium" : "border-[#D6B477]/40"
+                              }`}
+                            >
+                              <span className="flex items-center gap-2">
+                                <span className="w-3 h-3 rounded-full" style={{ backgroundColor: t.color }} />
+                                {t.name}
+                              </span>
+                              {active && <Check className="w-4 h-4 text-[#581C2B]" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {step === 5 && (
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">Step 6 of 8</p>
+                    <h2 className="font-serif text-3xl font-light mt-1 mb-2">Custom Cake Inscription</h2>
+                    <p className="text-xs text-[#38231E]/70 mb-5">
+                      Hand-piped on a Belgian chocolate plaque in edible gold calligraphy.
+                    </p>
+                    <input
+                      type="text"
+                      maxLength={45}
+                      value={customText}
+                      onChange={(e) => setCustomText(e.target.value)}
+                      placeholder="Enter message (e.g., Happy 25th Anniversary)"
+                      className="w-full border border-[#D6B477]/50 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-[#581C2B]"
+                    />
+                  </div>
+                )}
+
+                {step === 6 && (
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">Step 7 of 8</p>
+                    <h2 className="font-serif text-3xl font-light mt-1 mb-2">Upload Inspiration Reference</h2>
+                    <p className="text-xs text-[#38231E]/70 mb-5">
+                      Optional: Upload a sketch, floral motif, or invitation card for our pastry chefs.
+                    </p>
+                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-[#D6B477] rounded-2xl p-8 cursor-pointer hover:bg-[#F9EFE2]/50 transition-colors">
+                      <Upload className="w-8 h-8 text-[#B87945] mb-2" />
+                      <span className="text-xs font-medium">{refName || "Click to upload reference image (JPG, PNG)"}</span>
+                      <input type="file" accept="image/*" onChange={handleFile} className="hidden" />
+                    </label>
+                    {refPreview && (
+                      <img src={refPreview} alt="Reference preview" className="mt-4 h-36 object-cover rounded-xl border" />
+                    )}
+                  </div>
+                )}
+
+                {step === 7 && (
+                  <div className="space-y-5">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">Step 8 of 8</p>
+                      <h2 className="font-serif text-3xl font-light mt-1">Dietary &amp; Finalize</h2>
+                    </div>
+                    <div className="flex gap-3">
+                      {(["Eggless", "Regular"] as const).map((d) => (
+                        <button
+                          key={d}
+                          type="button"
+                          onClick={() => setDietary(d)}
+                          className={`px-6 py-3 rounded-full border text-xs uppercase tracking-wider font-semibold ${
+                            dietary === d ? "bg-[#581C2B] text-[#FFF8EF] border-[#581C2B]" : "border-[#D6B477]/40"
+                          }`}
+                        >
+                          {d}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-[#F9EFE2] border border-[#D6B477]/35 text-xs space-y-1.5">
+                      <p className="font-semibold text-[#581C2B] uppercase tracking-wider">Ready to Bake Fresh</p>
+                      <p>
+                        Your bespoke {size} {shape} {flavour} cake will be handcrafted with {frosting} and {filling}.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => saveCustomDesign(buildConfig())}
+                        className="px-6 py-3.5 rounded-full border border-[#38231E] text-[#38231E] text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-[#F9EFE2]"
+                      >
+                        <Heart className="w-4 h-4" /> Save Design
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const cfg = buildConfig();
+                          addToCart({
+                            productId: `custom-${Date.now()}`,
+                            name: cfg.name || "Bespoke Custom Cake",
+                            image: "/images/cake-wedding-tiered.jpg",
+                            variantLabel: `${cfg.shape} • ${cfg.size}`,
+                            price: cfg.estimatedPrice,
+                            quantity: 1,
+                            dietary: cfg.dietary,
+                            customNote: cfg.customText,
+                            isCustomCake: true,
+                            customSpecs: cfg,
+                          });
+                          setIsCartOpen(true);
+                        }}
+                        className="flex-1 py-3.5 rounded-full bg-[#581C2B] hover:bg-[#38231E] text-[#FFF8EF] text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
+                      >
+                        <ShoppingBag className="w-4 h-4" /> Add Custom Cake — ₹{estimatedPrice.toLocaleString("en-IN")}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Bottom Step Navigation */}
+            <div className="flex justify-between pt-8 mt-8 border-t border-[#D6B477]/25">
               <button
                 type="button"
-                onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
-                className="px-6 py-2.5 bg-[#38231E] text-[#FFF8EF] text-xs uppercase tracking-wider flex items-center gap-1.5"
+                disabled={step === 0}
+                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                className="px-5 py-2.5 rounded-full border border-[#D6B477]/60 text-xs uppercase tracking-wider disabled:opacity-40 flex items-center gap-1.5"
               >
-                Next Step <ChevronRight className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4" /> Back
               </button>
-            )}
+              {step < STEPS.length - 1 && (
+                <button
+                  type="button"
+                  onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
+                  className="px-7 py-2.5 rounded-full bg-[#38231E] hover:bg-[#581C2B] text-[#FFF8EF] text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+                >
+                  Next Step <ChevronRight className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </div>
   );

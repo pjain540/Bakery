@@ -52,7 +52,7 @@ export const FESTIVALS: FestivalCollection[] = [
     featuredProductIds: ["prod-7", "prod-2", "prod-10", "prod-9"],
     hamperHighlight: {
       title: "Noor-e-Diwali Royal Trunk",
-      price: 4950,
+      price: 1950,
       items: ["Saffron Almond Sablés", "12-pc Paan & Kesar Bonbons", "Artisanal Kahwa", "Handcrafted Brass Diya"],
       image: "/images/hamper-luxury.jpg",
     },
@@ -71,7 +71,7 @@ export const FESTIVALS: FestivalCollection[] = [
     featuredProductIds: ["prod-2", "prod-4", "prod-8", "prod-6"],
     hamperHighlight: {
       title: "Rang Barse Pastel Box",
-      price: 2650,
+      price: 1150,
       items: ["12 Botanical Macarons", "Thandai White Chocolate Bark", "Organic Rose Petals"],
       image: "/images/macarons-luxury.jpg",
     },
@@ -90,7 +90,7 @@ export const FESTIVALS: FestivalCollection[] = [
     featuredProductIds: ["prod-3", "prod-9", "prod-15", "prod-10"],
     hamperHighlight: {
       title: "Bandhan Keepsake Coffret",
-      price: 2950,
+      price: 1250,
       items: ["16 Hand-Painted Bonbons", "Brown Butter Cookie Tin", "Handcrafted Silk Rakhi"],
       image: "/images/hamper-luxury.jpg",
     },
@@ -109,7 +109,7 @@ export const FESTIVALS: FestivalCollection[] = [
     featuredProductIds: ["prod-4", "prod-6", "prod-13", "prod-10"],
     hamperHighlight: {
       title: "Chandni Eid Dawat Box",
-      price: 3850,
+      price: 1450,
       items: ["Medjool Date & Walnut Brownies", "Pistachio Rose Macarons", "Saffron Pralines"],
       image: "/images/chocolates-pralines.jpg",
     },
@@ -128,7 +128,7 @@ export const FESTIVALS: FestivalCollection[] = [
     featuredProductIds: ["prod-1", "prod-11", "prod-16", "prod-15"],
     hamperHighlight: {
       title: "Noel Patisserie Hamper",
-      price: 4250,
+      price: 1650,
       items: ["Heritage Plum Loaf", "Valrhona Truffle Box", "Spiced Gingerbread Sablés"],
       image: "/images/hamper-luxury.jpg",
     },
@@ -147,7 +147,7 @@ export const FESTIVALS: FestivalCollection[] = [
     featuredProductIds: ["prod-12", "prod-4", "prod-8", "prod-1"],
     hamperHighlight: {
       title: "L'Amour Velvet Duo",
-      price: 3250,
+      price: 1350,
       items: ["Heart Raspberry Entremet", "12 Rose & Champagne Macarons", "Wax-Sealed Love Note"],
       image: "/images/macarons-luxury.jpg",
     },
@@ -165,7 +165,7 @@ export const FESTIVALS: FestivalCollection[] = [
     featuredProductIds: ["prod-4", "prod-14", "prod-11", "prod-8"],
     hamperHighlight: {
       title: "Maman High-Tea Box",
-      price: 2850,
+      price: 1190,
       items: ["6 Floral Cupcakes", "12 Pastel Macarons", "Darjeeling First Flush Tea"],
       image: "/images/cupcakes-gourmet.jpg",
     },
@@ -183,7 +183,7 @@ export const FESTIVALS: FestivalCollection[] = [
     featuredProductIds: ["prod-1", "prod-13", "prod-16", "prod-15"],
     hamperHighlight: {
       title: "The Connoisseur's Reserve",
-      price: 3450,
+      price: 1390,
       items: ["6 Espresso Sea-Salt Brownies", "70% Dark Truffles", "Brown Butter Cookies"],
       image: "/images/brownies-fudge.jpg",
     },
@@ -201,7 +201,7 @@ export const FESTIVALS: FestivalCollection[] = [
     featuredProductIds: ["prod-1", "prod-5", "prod-8", "prod-10"],
     hamperHighlight: {
       title: "Midnight Gold Gala Box",
-      price: 5200,
+      price: 2150,
       items: ["24k Gold Truffle Cake (0.5kg)", "12 Champagne Macarons", "Sparkler & Gold Keepsake Box"],
       image: "/images/hero-patisserie.jpg",
     },
@@ -217,7 +217,7 @@ export const AI_PRELOADED_CONCEPTS: AIDesignConcept[] = [
     palette: ["#FFF8EF", "#D6B477", "#581C2B"],
     tiers: "3-Tier Architectural",
     flavourPairing: "Rose Pistachio & Champagne Vanilla",
-    estimatedPrice: 16500,
+    estimatedPrice: 6500,
     image: "/images/cake-wedding-tiered.jpg",
   },
   {
@@ -228,7 +228,7 @@ export const AI_PRELOADED_CONCEPTS: AIDesignConcept[] = [
     palette: ["#38231E", "#D6B477", "#B87945"],
     tiers: "2-Tier Sculptural",
     flavourPairing: "70% Valrhona Guanaja & Hazelnut Praline",
-    estimatedPrice: 6800,
+    estimatedPrice: 2800,
     image: "/images/cake-belgian-truffle.jpg",
   },
   {
@@ -239,7 +239,7 @@ export const AI_PRELOADED_CONCEPTS: AIDesignConcept[] = [
     palette: ["#EBCBC6", "#D6B477", "#581C2B"],
     tiers: "Tall Single Tier",
     flavourPairing: "Royal Rasmalai & Cardamom Mascarpone",
-    estimatedPrice: 4400,
+    estimatedPrice: 1750,
     image: "/images/fusion-rasmalai-cake.jpg",
   },
   {
@@ -250,15 +250,15 @@ export const AI_PRELOADED_CONCEPTS: AIDesignConcept[] = [
     palette: ["#EBCBC6", "#9CAF88", "#FFF8EF"],
     tiers: "Classic Round Entremet",
     flavourPairing: "Pistachio Namelaka & Raspberry Confit",
-    estimatedPrice: 3900,
+    estimatedPrice: 1550,
     image: "/images/cake-pistachio-rose.jpg",
   },
 ];
 
 export const COUPONS: Coupon[] = [
-  { code: "INDULGE10", discountPercent: 10, minOrder: 1500, description: "10% off on orders above ₹1,500" },
-  { code: "FESTIVE500", flatDiscount: 500, minOrder: 3500, description: "Flat ₹500 off on hampers & cakes above ₹3,500" },
-  { code: "CREMEVIP", discountPercent: 15, minOrder: 4500, description: "15% off Atelier VIP orders above ₹4,500" },
+  { code: "INDULGE10", discountPercent: 10, minOrder: 800, description: "10% off on orders above ₹800" },
+  { code: "FESTIVE500", flatDiscount: 300, minOrder: 1500, description: "Flat ₹300 off on hampers & cakes above ₹1,500" },
+  { code: "CREMEVIP", discountPercent: 15, minOrder: 2000, description: "15% off Atelier VIP orders above ₹2,000" },
 ];
 
 export const SUBSCRIPTION_PLANS = [
@@ -266,8 +266,8 @@ export const SUBSCRIPTION_PLANS = [
     id: "sub-weekly",
     name: "Weekly Dessert Box",
     cadence: "Every Friday",
-    price: 1850,
-    retailValue: 2250,
+    price: 750,
+    retailValue: 950,
     image: "/images/pastry-french-entremet.jpg",
     description: "Four freshly laminated pastries, brownies, and seasonal tarts delivered before the weekend.",
     includes: ["2 Seasonal Entremets", "2 Sea-Salt Brownies", "2 Brown-Butter Sablés", "Complimentary Delivery"],
@@ -276,8 +276,8 @@ export const SUBSCRIPTION_PLANS = [
     id: "sub-monthly",
     name: "Monthly Celebration Box",
     cadence: "1st Weekend of Every Month",
-    price: 3450,
-    retailValue: 4100,
+    price: 1390,
+    retailValue: 1700,
     image: "/images/hero-patisserie.jpg",
     badge: "Most Popular",
     description: "A 0.5 kg Chef's Edition celebration cake plus a 6-piece macaron coffret to gather around.",
@@ -287,8 +287,8 @@ export const SUBSCRIPTION_PLANS = [
     id: "sub-chocolate",
     name: "Premium Chocolate Box",
     cadence: "Bi-Weekly",
-    price: 2450,
-    retailValue: 2900,
+    price: 950,
+    retailValue: 1200,
     image: "/images/chocolates-pralines.jpg",
     description: "Single-origin couverture bonbons, hazelnut gianduja bars, and chocolate florentines.",
     includes: ["16 Hand-Painted Bonbons", "1 Single-Origin Bark", "Cacao Tasting Guide"],
@@ -297,8 +297,8 @@ export const SUBSCRIPTION_PLANS = [
     id: "sub-fusion",
     name: "Indian Fusion Box",
     cadence: "Monthly",
-    price: 2750,
-    retailValue: 3250,
+    price: 1150,
+    retailValue: 1450,
     image: "/images/fusion-rasmalai-cake.jpg",
     description: "A rotating tasting of Rasmalai jars, Gulab Jamun cheesecake slices, and Paan truffles.",
     includes: ["2 Rasmalai Tres Leches Jars", "2 Gulab Jamun Cheesecake Jars", "8 Paan & Saffron Truffles"],
