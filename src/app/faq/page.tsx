@@ -19,18 +19,18 @@ export default function FAQPage() {
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
 
-      <div className="space-y-3">
+      <div className="space-y-3.5">
         {FAQS.map((item, idx) => {
           const open = openIdx === idx;
           return (
-            <div key={item.q} className="bg-white border border-[#D6B477]/40">
+            <div key={item.q} className="bg-white rounded-2xl border border-[#D6B477]/45 overflow-hidden shadow-sm">
               <button
                 type="button"
                 onClick={() => setOpenIdx(open ? null : idx)}
                 className="w-full px-6 py-5 flex items-center justify-between text-left"
               >
                 <span className="font-serif text-xl font-semibold text-[#38231E]">{item.q}</span>
-                <ChevronDown className={`w-5 h-5 text-[#581C2B] transition-transform ${open ? "rotate-180" : ""}`} />
+                <ChevronDown className={`w-5 h-5 text-[#581C2B] transition-transform shrink-0 ${open ? "rotate-180" : ""}`} />
               </button>
               {open && (
                 <div className="px-6 pb-5 text-sm text-[#38231E]/80 leading-relaxed border-t border-[#D6B477]/20 pt-4">
@@ -42,9 +42,9 @@ export default function FAQPage() {
         })}
       </div>
 
-      <div className="mt-12 text-center bg-[#F9EFE2] p-8 border border-[#D6B477]/35">
+      <div className="mt-12 text-center bg-[#F9EFE2] rounded-3xl p-8 border border-[#D6B477]/40">
         <p className="font-serif text-2xl text-[#38231E]">Still need assistance?</p>
-        <Link href="/contact" className="inline-block mt-4 px-7 py-3 bg-[#581C2B] text-[#FFF8EF] text-xs uppercase tracking-[0.2em]">
+        <Link href="/contact" className="inline-block mt-4 px-7 py-3 rounded-full bg-[#581C2B] text-[#FFF8EF] text-xs uppercase tracking-[0.2em]">
           Contact Concierge
         </Link>
       </div>

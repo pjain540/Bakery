@@ -77,19 +77,19 @@ export function CartDrawer() {
 
             {/* Free Delivery Progress */}
             <div className="px-6 py-3 bg-[#F9EFE2] border-b border-[#D6B477]/20 text-xs text-[#38231E]">
-              {cartSubtotal >= 2500 ? (
+              {cartSubtotal >= 1200 ? (
                 <p className="text-[#581C2B] font-medium">
                   You&apos;ve unlocked <span className="font-semibold">Complimentary White-Glove Delivery</span>!
                 </p>
               ) : (
                 <p>
-                  Add <span className="font-semibold text-[#581C2B]">₹{(2500 - cartSubtotal).toLocaleString("en-IN")}</span> more for complimentary delivery.
+                  Add <span className="font-semibold text-[#581C2B]">₹{(1200 - cartSubtotal).toLocaleString("en-IN")}</span> more for complimentary delivery.
                 </p>
               )}
               <div className="w-full h-1.5 bg-[#EBCBC6]/60 rounded-full mt-2 overflow-hidden">
                 <div
                   className="h-full bg-[#581C2B] transition-all duration-500"
-                  style={{ width: `${Math.min(100, (cartSubtotal / 2500) * 100)}%` }}
+                  style={{ width: `${Math.min(100, (cartSubtotal / 1200) * 100)}%` }}
                 />
               </div>
             </div>
@@ -274,6 +274,12 @@ export function CartDrawer() {
                     <div className="flex justify-between text-emerald-700">
                       <span>Discount</span>
                       <span>-₹{discountAmount.toLocaleString("en-IN")}</span>
+                    </div>
+                  )}
+                  {giftWrap && (
+                    <div className="flex justify-between">
+                      <span>Royal Gift Wrap</span>
+                      <span>₹190</span>
                     </div>
                   )}
                   <div className="flex justify-between">

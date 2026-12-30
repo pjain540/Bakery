@@ -287,8 +287,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return 0;
   }, [appliedCoupon, cartSubtotal]);
 
-  const giftWrapCost = giftWrap || giftOptions.isGift ? 190 : 0;
-  const deliveryCharge = cartSubtotal === 0 ? 0 : cartSubtotal >= 2500 ? 0 : 150;
+  const giftWrapCost = giftWrap ? 190 : 0;
+  const deliveryCharge = cartSubtotal === 0 ? 0 : cartSubtotal >= 1200 ? 0 : 90;
   const cartTotal = Math.max(0, cartSubtotal - discountAmount + giftWrapCost + deliveryCharge);
 
   const applyCoupon = (code: string) => {

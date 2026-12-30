@@ -76,6 +76,21 @@ summary {
   background: linear-gradient(90deg, transparent, rgba(214, 180, 119, 0.7), transparent);
 }
 
+@keyframes atelier-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-atelier-marquee {
+  display: flex;
+  width: max-content;
+  animation: atelier-marquee 22s linear infinite;
+}
+
 /* Subtle custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

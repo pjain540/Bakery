@@ -17,7 +17,7 @@ import { useStore } from "@/context/StoreContext";
 import { CATEGORIES, FESTIVALS } from "@/data/collections";
 
 const ANNOUNCEMENTS = [
-  "Complimentary white-glove delivery across Mumbai, Delhi NCR & Bengaluru on orders above ₹2,500",
+  "Complimentary white-glove delivery across Mumbai, Delhi NCR & Bengaluru on orders above ₹1,200",
   "Festive Atelier: Pre-order Royal Rasmalai & Motichoor Fusion Cakes • Use INDULGE10 for 10% off",
   "Limited Batch Today: Freshly baked Valrhona Noir & Alphonso Basque Cheesecakes",
   "Bespoke Wedding & Engagement Tasting Consultations now open for 2027",

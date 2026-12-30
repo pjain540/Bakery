@@ -20,7 +20,7 @@ export default function JournalPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {JOURNAL_POSTS.map((post) => (
-          <article key={post.id} className="bg-white border border-[#D6B477]/35 flex flex-col justify-between">
+          <article key={post.id} className="bg-white rounded-3xl border border-[#D6B477]/40 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-lg transition-shadow">
             <div>
               <div className="aspect-[16/10] overflow-hidden">
                 <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
@@ -50,11 +50,11 @@ export default function JournalPage() {
 
       {activePost && (
         <div className="fixed inset-0 z-50 bg-[#38231E]/65 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setActivePost(null)}>
-          <div onClick={(e) => e.stopPropagation()} className="bg-[#FFF8EF] max-w-2xl w-full p-8 border border-[#D6B477] relative max-h-[85vh] overflow-y-auto">
+          <div onClick={(e) => e.stopPropagation()} className="bg-[#FFF8EF] rounded-3xl max-w-2xl w-full p-8 border-2 border-[#D6B477] relative max-h-[85vh] overflow-y-auto shadow-2xl">
             <button type="button" onClick={() => setActivePost(null)} className="absolute top-5 right-5"><X className="w-5 h-5" /></button>
             <p className="text-xs uppercase tracking-widest text-[#B87945]">{activePost.category} • {activePost.date}</p>
             <h2 className="font-serif text-3xl font-semibold text-[#38231E] mt-2">{activePost.title}</h2>
-            <img src={activePost.image} alt={activePost.title} className="w-full h-56 object-cover my-5 rounded-sm" />
+            <img src={activePost.image} alt={activePost.title} className="w-full h-56 object-cover my-5 rounded-2xl" />
             <p className="text-sm text-[#38231E]/85 leading-relaxed">{activePost.content}</p>
           </div>
         </div>

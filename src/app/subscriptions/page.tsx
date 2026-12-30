@@ -25,17 +25,17 @@ export default function SubscriptionsPage() {
           return (
             <div
               key={plan.id}
-              className={`border flex flex-col justify-between transition-all ${
+              className={`rounded-3xl border overflow-hidden flex flex-col justify-between transition-all shadow-sm ${
                 isSelected
                   ? "bg-[#581C2B] text-[#FFF8EF] border-[#D6B477] shadow-2xl"
-                  : "bg-white text-[#38231E] border-[#D6B477]/35"
+                  : "bg-white text-[#38231E] border-[#D6B477]/40 hover:shadow-lg"
               }`}
             >
               <div>
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img src={plan.image} alt={plan.name} className="w-full h-full object-cover" />
                   {plan.badge && (
-                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#D6B477] text-[#38231E] text-[10px] uppercase tracking-widest font-semibold">
+                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#D6B477] text-[#38231E] text-[10px] uppercase tracking-widest font-semibold">
                       {plan.badge}
                     </span>
                   )}
@@ -67,7 +67,7 @@ export default function SubscriptionsPage() {
                 <button
                   type="button"
                   onClick={() => selectSubscription(plan.id)}
-                  className={`w-full py-3.5 text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors ${
+                  className={`w-full py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors ${
                     isSelected
                       ? "bg-[#D6B477] text-[#38231E]"
                       : "bg-[#38231E] hover:bg-[#581C2B] text-[#FFF8EF]"

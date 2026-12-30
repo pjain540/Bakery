@@ -286,9 +286,9 @@ export default function GiftHampersPage() {
               </div>
             </div>
 
-            {/* Complimentary Luxury Touches Card to Balance Height */}
-            <div className="bg-white rounded-3xl border border-[#D6B477]/45 p-6 shadow-sm flex-1 flex flex-col justify-between">
-              <div>
+            {/* Complimentary Luxury Touches Card to Balance Height + Dark Marquee Strip */}
+            <div className="bg-white rounded-3xl border border-[#D6B477]/45 overflow-hidden shadow-sm flex-1 flex flex-col justify-between">
+              <div className="p-6">
                 <p className="text-[10px] uppercase tracking-[0.22em] text-[#B87945] font-semibold">
                   Included With Every Gift Order
                 </p>
@@ -311,6 +311,22 @@ export default function GiftHampersPage() {
                     <strong className="text-[#38231E]">Chilled Dispatch</strong>
                     <span>4°C van delivery with live tracking</span>
                   </div>
+                </div>
+              </div>
+
+              {/* Dark Chocolate & Gold Marquee Strip */}
+              <div className="bg-[#38231E] text-[#D6B477] py-3 border-t border-[#D6B477]/40 overflow-hidden">
+                <div className="animate-atelier-marquee text-[11px] uppercase tracking-[0.24em] font-medium whitespace-nowrap">
+                  <span className="px-6">✦ Hand-Tied Satin Ribbon</span>
+                  <span className="px-6">✦ Wax-Sealed Cotton Note</span>
+                  <span className="px-6">✦ Gold Foil Keepsake Box</span>
+                  <span className="px-6">✦ 4°C Chilled Van Delivery</span>
+                  <span className="px-6">✦ Same-Day Metro Dispatch</span>
+                  <span className="px-6">✦ Hand-Tied Satin Ribbon</span>
+                  <span className="px-6">✦ Wax-Sealed Cotton Note</span>
+                  <span className="px-6">✦ Gold Foil Keepsake Box</span>
+                  <span className="px-6">✦ 4°C Chilled Van Delivery</span>
+                  <span className="px-6">✦ Same-Day Metro Dispatch</span>
                 </div>
               </div>
             </div>
