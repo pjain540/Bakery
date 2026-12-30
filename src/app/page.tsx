@@ -64,7 +64,14 @@ export default function HomePage() {
 
   useEffect(() => {
     const heroTimer = setInterval(() => setHeroIdx((i) => (i + 1) % HERO_SLIDES.length), 6000);
-    return () => clearInterval(heroTimer);
+    const finishTimer = setInterval(
+      () => setMiniFlavourIdx((i) => (i + 1) % MINI_FLAVOUR_PREVIEW.length),
+      3500
+    );
+    return () => {
+      clearInterval(heroTimer);
+      clearInterval(finishTimer);
+    };
   }, []);
 
   useEffect(() => {
