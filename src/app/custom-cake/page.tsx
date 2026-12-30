@@ -134,6 +134,23 @@ export default function CustomCakePage() {
     reader.readAsDataURL(file);
   };
 
+  const resetStudio = () => {
+    setStep(0);
+    setShape("Tiered");
+    setSize("1 kg");
+    setFlavour("Chocolate");
+    setFrosting(FROSTINGS[0]);
+    setFilling(FILLINGS[0]);
+    setColorTheme(COLOR_THEMES[2]);
+    setToppings(["24k Edible Gold Leaf", "French Macarons"]);
+    setCustomText("Happy Celebration");
+    setDietary("Eggless");
+    setRefName("");
+    setRefPreview("");
+    setPreviewAngle(0);
+    setAutoSpin(false);
+  };
+
   const buildConfig = (): CustomCakeConfig => ({
     name: `Bespoke ${shape} ${flavour} Cake`,
     shape,
@@ -232,13 +249,22 @@ export default function CustomCakePage() {
                 style={{ perspective: "900px" }}
               >
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(214,180,119,0.22),transparent_70%)]" />
+                <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#38231E]/85 border border-[#D6B477]/40 text-[10px] font-mono text-[#D6B477] z-20">
+                  {previewAngle}°
+                </span>
 
                 <motion.div
                   animate={{ scale: size === "0.5 kg" ? 0.88 : size === "3 kg" ? 1.1 : 1 }}
                   transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                  className="relative z-10 flex flex-col items-center justify-center transition-transform duration-150"
-                  style={{ transform: `rotateY(${previewAngle}deg)` }}
+                  className="relative z-10 flex flex-col items-center justify-center"
                 >
+                  <div
+                    className="flex flex-col items-center justify-center"
+                    style={{
+                      transform: `rotateY(${previewAngle}deg)`,
+                      transformStyle: "preserve-3d",
+                    }}
+                  >
                   {/* Toppings Garnish Crown */}
                   <div className="flex items-center justify-center gap-1.5 -mb-1.5 z-20">
                     {toppings.slice(0, 4).map((t) => {
@@ -301,6 +327,7 @@ export default function CustomCakePage() {
                   {/* Champagne Gold Cake Stand */}
                   <div className="w-56 h-3 bg-gradient-to-r from-[#B87945] via-[#D6B477] to-[#B87945] rounded-full mt-1 shadow-lg" />
                   <div className="w-16 h-5 bg-gradient-to-b from-[#D6B477] to-[#B87945] rounded-b-xl" />
+                  </div>
                 </motion.div>
               </div>
 
@@ -635,6 +662,7 @@ export default function CustomCakePage() {
                             customSpecs: cfg,
                           });
                           setIsCartOpen(true);
+                          resetStudio();
                         }}
                         className="flex-1 py-3.5 rounded-full bg-[#581C2B] hover:bg-[#38231E] text-[#FFF8EF] text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
                       >
