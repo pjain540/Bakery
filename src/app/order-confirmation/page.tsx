@@ -17,7 +17,7 @@ export default function OrderConfirmationPage() {
           Demo Order Confirmed
         </p>
         <h1 className="font-serif text-4xl sm:text-5xl font-light text-[#38231E] mt-2">
-          Merci! Your Indulgence is <span className="italic text-[#581C2B]">Reserved</span>
+          Thank You! Your Indulgence is <span className="italic text-[#581C2B]">Reserved</span>
         </h1>
         {latest && (
           <>

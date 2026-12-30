@@ -122,7 +122,7 @@ export default function HomePage() {
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF8EF]/10 border border-[#D6B477]/60 text-[11px] uppercase tracking-[0.22em] text-[#D6B477] font-semibold backdrop-blur-sm">
               <Sparkles className="w-3.5 h-3.5 text-[#D6B477]" />
-              Haute Pâtisserie • India
+              Luxury Bakery &amp; Patisserie • India
             </div>
 
             <h1 className="font-serif text-5xl sm:text-6xl font-light text-[#FFF8EF] leading-[1.06] tracking-tight">
@@ -338,7 +338,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="inline-block px-4 py-1 rounded-full border border-[#D6B477]/40 text-[11px] uppercase tracking-[0.28em] text-[#D6B477] font-semibold">
-              Heirloom Mithai Meets Haute Pâtisserie
+              Heirloom Mithai Meets Luxury Patisserie
             </span>
             <h2 className="font-serif text-4xl sm:text-6xl font-light mt-4">
               The Indian <span className="italic text-[#D6B477]">Fusion</span> Atelier

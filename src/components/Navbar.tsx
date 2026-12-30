@@ -102,8 +102,8 @@ export function Navbar() {
             <span className="font-serif text-2xl sm:text-[26px] font-semibold tracking-[0.06em] text-[#581C2B] leading-none whitespace-nowrap">
               Crème <span className="text-[#D6B477] italic font-normal">&amp;</span> Crust
             </span>
-            <span className="text-[9px] uppercase tracking-[0.32em] text-[#B87945] mt-1 whitespace-nowrap">
-              Haute Pâtisserie • India
+            <span className="text-[9px] uppercase tracking-[0.28em] text-[#B87945] mt-1 whitespace-nowrap">
+              Luxury Bakery &amp; Patisserie
             </span>
           </Link>
 

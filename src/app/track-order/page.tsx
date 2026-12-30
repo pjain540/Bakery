@@ -12,7 +12,7 @@ const STAGES = [
   { label: "Baking in Progress", desc: "Slow-baked fresh in stone deck ovens", icon: ChefHat },
   { label: "Decoration & Packaging", desc: "Gold leaf finishing & velvet box seal", icon: Sparkles },
   { label: "Out for Delivery", desc: "En route in our 4°C chilled patisserie van", icon: Truck },
-  { label: "Delivered", desc: "Handed over with care. Bon appétit!", icon: Home },
+  { label: "Delivered", desc: "Handed over with care. Enjoy every bite!", icon: Home },
 ];
 
 export default function TrackOrderPage() {

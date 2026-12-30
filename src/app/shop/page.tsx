@@ -189,7 +189,7 @@ export default function ShopPage() {
     <div className="bg-[#FFF8EF]">
       <PageBanner
         title="Shop All Creations"
-        subtitle="La Boutique Complète — handcrafted French patisserie, Indian fusion cakes, chocolates & hampers."
+        subtitle="Complete Collection — handcrafted cakes, pastries, Indian fusion desserts, chocolates & hampers."
         image="/images/hero-patisserie.jpg"
         backHref="/"
         backLabel="Back to Home"

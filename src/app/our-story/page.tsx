@@ -47,7 +47,7 @@ export default function OurStoryPage() {
         title="Parisian Discipline. Indian Soul."
         subtitle="Founded in Bandra West, Mumbai — bridging European haute pâtisserie with India's heirloom saffron, cardamom & festive hospitality."
         image="/images/craft-pastry-chef.jpg"
-        eyebrow="Maison Crème & Crust"
+        eyebrow="Our Bakery Heritage"
       />
 
       {/* Editorial Philosophy Section */}

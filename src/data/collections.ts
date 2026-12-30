@@ -117,7 +117,7 @@ export const FESTIVALS: FestivalCollection[] = [
   {
     slug: "christmas",
     name: "Christmas & Noel",
-    tagline: "Aged Rum Plum Cake, Bûche de Noël & Spiced Speculoos",
+    tagline: "Aged Rum Plum Cake, Chocolate Yule Log & Spiced Speculoos",
     dateWindow: "Winter Atelier Edit",
     heroImage: "/images/pastry-french-entremet.jpg",
     accentColor: "#8B1E2B",
@@ -135,7 +135,7 @@ export const FESTIVALS: FestivalCollection[] = [
   },
   {
     slug: "valentines-day",
-    name: "Saint-Valentin",
+    name: "Valentine's Day",
     tagline: "Crimson Velvet, Champagne Truffles & Heart-Shaped Entremets",
     dateWindow: "Romance Edit",
     heroImage: "/images/cake-red-velvet.jpg",
@@ -164,7 +164,7 @@ export const FESTIVALS: FestivalCollection[] = [
     description: "Gentle floral notes of Damask rose, chamomile, pistachio, and Alphonso mango.",
     featuredProductIds: ["prod-4", "prod-14", "prod-11", "prod-8"],
     hamperHighlight: {
-      title: "Maman High-Tea Box",
+      title: "Mom's High-Tea Box",
       price: 1190,
       items: ["6 Floral Cupcakes", "12 Pastel Macarons", "Darjeeling First Flush Tea"],
       image: "/images/cupcakes-gourmet.jpg",

@@ -44,7 +44,7 @@ export function GlobalOverlays() {
   const [chatOpen, setChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState("");
   const [messages, setMessages] = useState<{ from: "bot" | "user"; text: string }[]>([
-    { from: "bot", text: "Bonjour & Namaste! Welcome to Crème & Crust Concierge. How may we sweeten your celebration today?" },
+    { from: "bot", text: "Namaste! Welcome to Crème & Crust Concierge. How may we sweeten your celebration today?" },
   ]);
   const [showTop, setShowTop] = useState(false);
 
@@ -329,11 +329,10 @@ export function GlobalOverlays() {
         <button
           type="button"
           onClick={() => setChatOpen((o) => !o)}
-          aria-label="Pastry Concierge Chat"
-          className="h-12 px-4 rounded-full bg-[#581C2B] hover:bg-[#38231E] text-[#FFF8EF] shadow-xl border border-[#D6B477]/50 flex items-center gap-2 text-xs uppercase tracking-wider font-medium transition-colors"
+          aria-label="Open Chat"
+          className="w-12 h-12 rounded-full bg-[#581C2B] hover:bg-[#38231E] text-[#FFF8EF] shadow-xl border border-[#D6B477]/50 flex items-center justify-center transition-colors"
         >
-          <MessageCircle className="w-4 h-4 text-[#D6B477]" />
-          <span className="hidden sm:inline">Atelier Concierge</span>
+          <MessageCircle className="w-5 h-5 text-[#D6B477]" />
         </button>
       </div>
 
@@ -348,8 +347,8 @@ export function GlobalOverlays() {
           >
             <div className="bg-[#581C2B] text-[#FFF8EF] px-4 py-3 flex items-center justify-between">
               <div>
-                <p className="font-serif text-lg font-semibold">Crème &amp; Crust Concierge</p>
-                <p className="text-[10px] uppercase tracking-widest text-[#D6B477]">Demo Support Assistant</p>
+                <p className="font-serif text-lg font-semibold">Crème &amp; Crust Chat</p>
+                <p className="text-[10px] uppercase tracking-widest text-[#D6B477]">Bakery Support (Demo)</p>
               </div>
               <button type="button" onClick={() => setChatOpen(false)}>
                 <X className="w-4 h-4" />

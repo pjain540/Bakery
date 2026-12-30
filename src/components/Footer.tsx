@@ -37,7 +37,7 @@ export function Footer() {
           <div className="lg:col-span-6">
             {subscribed ? (
               <div className="p-4 border border-[#D6B477]/40 bg-[#581C2B]/40 text-sm text-[#FFF8EF]">
-                Merci! You&apos;re on our private tasting list. Use <span className="text-[#D6B477] font-semibold">INDULGE10</span> on your first order.
+                Thank you! You&apos;re on our private tasting list. Use <span className="text-[#D6B477] font-semibold">INDULGE10</span> on your first order.
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
@@ -66,8 +66,8 @@ export function Footer() {
           <p className="font-serif text-2xl font-semibold tracking-wider text-[#FFF8EF]">
             Crème <span className="text-[#D6B477] italic font-normal">&amp;</span> Crust
           </p>
-          <p className="text-xs uppercase tracking-[0.25em] text-[#D6B477] mt-1 mb-4">
-            Haute Pâtisserie • India
+          <p className="text-xs uppercase tracking-[0.22em] text-[#D6B477] mt-1 mb-4">
+            Luxury Bakery &amp; Patisserie
           </p>
           <p className="text-sm text-[#FFF8EF]/75 leading-relaxed">
             Marrying French patisserie precision with India&apos;s heirloom saffron, cardamom, and festive gifting culture.
@@ -106,7 +106,7 @@ export function Footer() {
 
         <div>
           <h4 className="text-xs uppercase tracking-[0.22em] text-[#D6B477] font-semibold mb-4">
-            Studios &amp; Maison
+            Studios &amp; Story
           </h4>
           <ul className="space-y-2.5 text-sm text-[#FFF8EF]/80">
             <li><Link href="/custom-cake" className="hover:text-[#D6B477]">Build Your Own Cake</Link></li>
@@ -144,7 +144,7 @@ export function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-[#D6B477]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FFF8EF]/60">
-          <p>© 2026 Crème &amp; Crust Pâtisserie India. Frontend Demonstration Experience.</p>
+          <p>© 2026 Crème &amp; Crust Bakery India. Frontend Demonstration Experience.</p>
           <div className="flex items-center gap-2 flex-wrap justify-center">
             <span className="px-2.5 py-1 border border-[#D6B477]/30 rounded-sm text-[#D6B477]">UPI</span>
             <span className="px-2.5 py-1 border border-[#D6B477]/30 rounded-sm">VISA</span>
